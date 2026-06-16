@@ -1,0 +1,24 @@
+class Main {
+    method run() {
+        var a := new A;
+
+        a.setter(1);
+
+        Console.print("\nINDICATE1\n")
+
+        unlink a;
+
+        Console.print("\nINDICATE2\n");
+
+        
+    }
+}
+
+class A {
+    var a;
+
+    method setter(x) {
+        @a := x;
+    }
+    
+}

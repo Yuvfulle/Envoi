@@ -6,7 +6,7 @@ run_time::Cell* Env::declare(const std::string& name, run_time::Value initial) {
     run_time::Cell* cell = heap_->alloc<run_time::Cell>(initial);
 
     cells_.push_back(std::make_pair(name, cell));
-
+    
     return cell;
 }
 

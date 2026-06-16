@@ -13,22 +13,31 @@ class Counter {
     
 
     method class_incr() {
-        return { -> @n := @n + 1 ; printik(@n);@n }
+        return { -> 
+            @n := @n + 1 ; 
+            printik(@n);
+            @n 
+        }
     }
 }
 
 class Main {
     var a;
 
-    init(){@a := 5}
+    init(){
+
+        @a := 5
+    }
 
     method run() {
 
-
         var c := new Counter(0);
+        
         var incr := c.class_incr()
 
-        Console.print(incr.call());Console.print(incr.call());Console.print(incr.call());
+        Console.print(incr.call());
+        Console.print(incr.call());
+        Console.print(incr.call());
     
         var block_incr := { start -> var n := start; { -> n := n + 1; n };}
         var a := block_incr.call(10);

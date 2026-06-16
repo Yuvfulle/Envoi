@@ -175,6 +175,12 @@ static void print_stmt(const Stmt* s, int lvl) {
         case Node::NodeType::AgainStmt:
             std::cout << "Again\n";
             break;
+        case Node::NodeType::UnlinkStmt: {
+            const UnlinkStmt* x = static_cast<const UnlinkStmt*>(s);
+            std::cout << "Unlink\n";
+            if (x->target) print_expr(x->target.get(), lvl + 1);
+            break;
+        }
         case Node::NodeType::ExprStmt: {
             const ExprStmt* x = static_cast<const ExprStmt*>(s);
             std::cout << "Expr\n";

@@ -128,6 +128,8 @@ private:
     void visit_binary(BinaryExpr&);
     void visit_is_expr(IsExpr&);
     void visit_new(NewExpr&);
+    void visit_unlink(UnlinkStmt&);
+    
 
     void check_class_for_is_or_new(const char* form, const std::string& class_name,int line, int col);
     void visit_if (IfExpr&);

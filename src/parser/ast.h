@@ -22,6 +22,7 @@ struct Node {
         VarDecl, WhileStmt,
         ReturnStmt, StopStmt, AgainStmt,
         ExprStmt, AssignStmt,
+        UnlinkStmt,
 
         FieldDecl, MethodDecl, InitDecl,
     };
@@ -185,8 +186,14 @@ struct ReturnStmt : Stmt {
 struct StopStmt: Stmt { 
     StopStmt() : Stmt(NodeType::StopStmt) {} 
 };
+
 struct AgainStmt :Stmt { 
     AgainStmt() : Stmt(NodeType::AgainStmt) {} 
+};
+
+struct UnlinkStmt :Stmt { 
+    UnlinkStmt() : Stmt(NodeType::UnlinkStmt) {} 
+    ExprPtr target;
 };
 
 struct ExprStmt : Stmt {

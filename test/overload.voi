@@ -24,7 +24,7 @@ class Num {
 
         System.panic("Num.__add__: unsupported operand type")
     }
-
+    
     method to_string() {
         return @value.to_string()
     }

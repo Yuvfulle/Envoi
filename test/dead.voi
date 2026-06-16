@@ -1,10 +1,20 @@
 #Тест на умирание
+
+#*
+Предусмотреть механизм чистого досрочного покидания блока ,например leave
+*#
+
 class Maker {
     var saved
 
-    method make() {
-        @saved := { return 99 }
+    method make() { #1
+
+        @saved := { 
+            return 99
+        }
+        
     }
+
     method trigger() {
         @saved.call()
     }
@@ -13,8 +23,11 @@ class Maker {
 class Main {
     method run() {
         var m := new Maker
-        m.make()
-        m.trigger()
+
+        m.make()#1
+
+        m.trigger()#2
+        
         Console.print("unreachable")
         
     }

@@ -33,5 +33,6 @@ class Main {
         Console.print(e.value())
 
         Console.print((a + b) == new SpecialInt(76))
+
     }
 }

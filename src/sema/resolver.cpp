@@ -165,19 +165,29 @@ void Resolver::resolve_init(InitDecl& init_decl, ClassInfo& cls){
 
 void Resolver::visit_stmt(Stmt& statement){
     switch (statement.node_type){
-        case Node::NodeType::VarDecl: return visit_var_decl(static_cast<VarDecl&>(statement));
+        case Node::NodeType::VarDecl: 
+            return visit_var_decl(static_cast<VarDecl&>(statement));
 
-        case Node::NodeType::WhileStmt: return visit_while(static_cast<WhileStmt&>(statement));
+        case Node::NodeType::WhileStmt: 
+            return visit_while(static_cast<WhileStmt&>(statement));
 
-        case Node::NodeType::ReturnStmt: return visit_return(static_cast<ReturnStmt&>(statement));
+        case Node::NodeType::ReturnStmt: 
+            return visit_return(static_cast<ReturnStmt&>(statement));
 
-        case Node::NodeType::StopStmt: return visit_stop(static_cast<StopStmt&>(statement));
+        case Node::NodeType::StopStmt: 
+            return visit_stop(static_cast<StopStmt&>(statement));
 
-        case Node::NodeType::AgainStmt: return visit_again(static_cast<AgainStmt&>(statement));
+        case Node::NodeType::AgainStmt: 
+            return visit_again(static_cast<AgainStmt&>(statement));
 
-        case Node::NodeType::ExprStmt: return visit_expr_stmt(static_cast<ExprStmt&>(statement));
+        case Node::NodeType::ExprStmt: 
+            return visit_expr_stmt(static_cast<ExprStmt&>(statement));
 
-        case Node::NodeType::AssignStmt: return visit_assign(static_cast<AssignStmt&>(statement));
+        case Node::NodeType::AssignStmt: 
+            return visit_assign(static_cast<AssignStmt&>(statement));
+
+        case Node::NodeType::UnlinkStmt:
+            return visit_unlink(static_cast<UnlinkStmt&>(statement));
 
         default:
             //error(statement.line, statement.column, "xz potom pridymay");
@@ -284,6 +294,26 @@ void Resolver::check_assign_target_index(const IndexGet& ig) {
     visit_expr(*ig.index);
 }
 
+void Resolver::visit_unlink(UnlinkStmt& unlink) {
+    switch (unlink.target->node_type) {
+        case Node::NodeType::Identifier:
+            check_assign_target_identifier(static_cast<Identifier&>(*unlink.target));
+            return;
+
+        case Node::NodeType::FieldRead:
+            check_assign_target_field(static_cast<FieldRead&>(*unlink.target));
+            return;
+
+        case Node::NodeType::IndexGet:
+            check_assign_target_index(static_cast<IndexGet&>(*unlink.target));
+            return;
+
+        default:
+            error(unlink.line, unlink.column, "invalid unlink target");
+            return;
+    }
+}
+
 void Resolver::visit_expr(Expr& expr) {
     switch (expr.node_type) {
         case Node::NodeType::IntLit:
@@ -295,29 +325,42 @@ void Resolver::visit_expr(Expr& expr) {
 
         case Node::NodeType::SelfExpr:
             return;
-        case Node::NodeType::ArrayLit: return visit_array_lit(static_cast<ArrayLit&>(expr));
 
-        case Node::NodeType::BlockLit: return visit_block_lit(static_cast<BlockLit&>(expr));
+        case Node::NodeType::ArrayLit: 
+            return visit_array_lit(static_cast<ArrayLit&>(expr));
 
-        case Node::NodeType::Identifier: return visit_identifier(static_cast<Identifier&>(expr));
+        case Node::NodeType::BlockLit: 
+            return visit_block_lit(static_cast<BlockLit&>(expr));
 
-        case Node::NodeType::FieldRead: return visit_field_read(static_cast<FieldRead&>(expr));
+        case Node::NodeType::Identifier: 
+            return visit_identifier(static_cast<Identifier&>(expr));
 
-        case Node::NodeType::SelfCall: return visit_self_call(static_cast<SelfCall&>(expr));
+        case Node::NodeType::FieldRead: 
+            return visit_field_read(static_cast<FieldRead&>(expr));
 
-        case Node::NodeType::MethodCall: return visit_method_call(static_cast<MethodCall&>(expr));
+        case Node::NodeType::SelfCall: 
+            return visit_self_call(static_cast<SelfCall&>(expr));
 
-        case Node::NodeType::IndexGet: return visit_index_get(static_cast<IndexGet&>(expr));
+        case Node::NodeType::MethodCall: 
+            return visit_method_call(static_cast<MethodCall&>(expr));
 
-        case Node::NodeType::UnaryExpr: return visit_unary(static_cast<UnaryExpr&>(expr));
+        case Node::NodeType::IndexGet: 
+            return visit_index_get(static_cast<IndexGet&>(expr));
 
-        case Node::NodeType::BinaryExpr: return visit_binary(static_cast<BinaryExpr&>(expr));
+        case Node::NodeType::UnaryExpr: 
+            return visit_unary(static_cast<UnaryExpr&>(expr));
 
-        case Node::NodeType::IsExpr: return visit_is_expr(static_cast<IsExpr&>(expr));
+        case Node::NodeType::BinaryExpr: 
+            return visit_binary(static_cast<BinaryExpr&>(expr));
 
-        case Node::NodeType::NewExpr: return visit_new(static_cast<NewExpr&>(expr));
+        case Node::NodeType::IsExpr: 
+            return visit_is_expr(static_cast<IsExpr&>(expr));
 
-        case Node::NodeType::IfExpr: return visit_if(static_cast<IfExpr&>(expr));
+        case Node::NodeType::NewExpr: 
+            return visit_new(static_cast<NewExpr&>(expr));
+
+        case Node::NodeType::IfExpr: 
+            return visit_if(static_cast<IfExpr&>(expr));
 
         default:
             //error(expr.line, expr.column, "ne pridymal");

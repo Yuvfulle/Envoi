@@ -1,27 +1,12 @@
 class Main {
 
     method run() {
-        var add := { a, b -> a + b }
-
-        var curry := { f -> { a -> { b -> f.call(a, b) } } }
-
-        var cadd := curry.call(add)
-        Console.print(cadd.call(5).call(3))
-
-        var partial := { f, a -> { b -> f.call(a, b) } }
-
-        var add5 := partial.call(add, 5)
-
-        Console.print(add5.call(10))
-
         
-
         var mult := { a, b -> a * b }
 
         var x := mult.call(5)
 
         Console.print(x.call(5))
         
-
     }
 }

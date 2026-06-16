@@ -6,6 +6,7 @@ class Main {
         values.each({ x ->
             if (x % 2 == 0) {
                 even_count := even_count + 1
+                
             }
         })
 

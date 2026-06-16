@@ -2,8 +2,8 @@
 
 #include "heap.h"
 #include "../interp/env.h"
-#include "../sema/class_table.h"   // нужен полный тип ClassInfo для Object::gc_type_name
-
+#include "../sema/class_table.h"
+        
 #include <cassert>
 #include <iostream>
 #include <map>
@@ -12,8 +12,8 @@
 
 namespace envoi::run_time {
 
-bool gc_log    = false;
-bool gc_stress = false;
+bool gc_log    = true;
+bool gc_stress = true;
 
 const char* Object::gc_type_name() const {
     if(cls){
@@ -60,7 +60,6 @@ void Marker::mark_reachable() {
         GcObject* object = gray_.back();
         gray_.pop_back();
         object->trace(*this);
-
     }
 }
 
@@ -193,6 +192,7 @@ std::size_t Heap::collect() {
 
 void Heap::sweep() {
     std::vector<GcObject*> alive;
+
     alive.reserve(live_count_);
 
     for (GcObject* object : objects_) {

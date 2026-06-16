@@ -12,6 +12,7 @@ enum class TokenType {
     KwNil, KwTrue, KwFalse,
     KwStop, KwAgain,
     KwNew, KwIs,
+    KwUnlink,
 
     Identifier,
     AtIdent,            
@@ -64,6 +65,7 @@ inline constexpr Keyword KEYWORDS[] = {
     {"again",  TokenType::KwAgain},
     {"new",    TokenType::KwNew},
     {"is",     TokenType::KwIs},
+    {"unlink", TokenType::KwUnlink},
 };
 
 
@@ -86,6 +88,7 @@ inline const char* token_type_name(TokenType type) {
         case TokenType::KwAgain:       return "again";
         case TokenType::KwNew:         return "new";
         case TokenType::KwIs:          return "is";
+        case TokenType::KwUnlink:      return "unlink";
 
         case TokenType::Identifier:    return "Identifier";
         case TokenType::AtIdent:       return "AtIdent";

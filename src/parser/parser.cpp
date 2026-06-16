@@ -363,6 +363,23 @@ StmtPtr Parser::parse_stmt() {
         return again;
     }
 
+    if (check(TokenType::KwUnlink)) {
+        const Token& key_word = advance();
+
+        auto unlink_node = std::make_unique<UnlinkStmt>();
+
+        unlink_node->line = key_word.line;
+        unlink_node->column = key_word.column;
+
+        if (at_separator() || check(TokenType::RBrace) || at_end()) {
+            error_at(peek(), "expected target after 'unlink'");
+        }
+
+        unlink_node->target = parse_sub_expr();
+
+        return unlink_node;
+    }
+
     const Token& first = peek();
     auto target = parse_expr();
 
@@ -785,9 +802,7 @@ ExprPtr  Parser::parse_at_primary() {
     return field_read;
 }
 
-// NewExpr = "new" Identifier [ "(" [ ArgList ] ")" ]
-// Между 'new' и Identifier перевод строки запрещён (§5.3).
-// '(' после Identifier берётся только если на той же строке (EBNF §1).
+
 ExprPtr  Parser::parse_new_expr() {
     const Token& key_word = advance();
 

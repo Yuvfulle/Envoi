@@ -52,7 +52,7 @@ public:
 
     template <typename T, typename... Args>
     T* alloc(Args&&... args) {
-        
+                
         T* obj = new T(std::forward<Args>(args)...);
 
         objects_.push_back(obj);

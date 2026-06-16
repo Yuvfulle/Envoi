@@ -1,13 +1,15 @@
-
 class Scan {
     method detect(readings, limit) {
         readings.each(
+
             { value ->
                 if (value > limit) {
                     return "Detected value " + value.to_string()
                 }
             }
+
         )
+        
         return "Not detected"
     }
 }

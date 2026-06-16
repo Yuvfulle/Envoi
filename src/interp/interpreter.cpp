@@ -506,6 +506,9 @@ void Interpreter::exec_stmt(Stmt& statement) {
         case Node::NodeType::AssignStmt: 
             return exec_assign(static_cast<AssignStmt&>(statement));
 
+        case Node::NodeType::UnlinkStmt:
+            return exec_unlink(static_cast<UnlinkStmt&>(statement));
+
         default: 
             break;
     }
@@ -611,6 +614,42 @@ void Interpreter::exec_assign(AssignStmt& assign) {
         }
         default: 
             break;
+    }
+}
+
+void Interpreter::exec_unlink(UnlinkStmt& unlink) {
+    switch (unlink.target->node_type) {
+        case Node::NodeType::Identifier: {
+            auto& id = static_cast<Identifier&>(*unlink.target);
+            Cell* cell = env_->find(id.name);
+            cell->value = Value::nil();
+            return;
+        }
+
+        case Node::NodeType::FieldRead: {
+            auto& field = static_cast<FieldRead&>(*unlink.target);
+            self_.obj->fields[field.name] = Value::nil();
+            return;
+        }
+
+        case Node::NodeType::IndexGet: {
+            auto& get_idx = static_cast<IndexGet&>(*unlink.target);
+
+            Value recv = eval_expr(*get_idx.receiver);
+            PinValue pin_recv(heap_, recv);
+
+            Value idx = eval_expr(*get_idx.index);
+            PinValue pin_idx(heap_, idx);
+
+            std::vector<Value> args = {idx, Value::nil()};
+            PinValues pin_args(heap_, args);
+
+            dispatch_method(recv, "__set_index__", args);
+            return;
+        }
+
+        default:
+            return;
     }
 }
 

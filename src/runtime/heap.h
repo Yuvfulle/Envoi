@@ -15,6 +15,7 @@ namespace envoi {
 namespace envoi::sema { 
     struct ClassInfo; 
 }
+
 namespace envoi::interp { 
     class Env; 
 }
@@ -37,7 +38,7 @@ struct Cell : public GcObject {
 
 
 struct Str : public GcObject {
-    std::string data;
+    std::string data;         
     Str() = default;
     explicit Str(std::string str) : data(std::move(str)) {}
 

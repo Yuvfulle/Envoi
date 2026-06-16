@@ -89,6 +89,7 @@ private:
     void exec_again(AgainStmt& stmts);
     void exec_expr_stmt(ExprStmt& stmts);
     void exec_assign(AssignStmt& stmts);
+    void exec_unlink(UnlinkStmt& stmts);
 
 
     void run_loop(Expr& cond, std::vector<std::unique_ptr<Stmt>>& body);

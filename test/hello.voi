@@ -1,9 +1,10 @@
-#Хз просто файл для приколов
 class Main {
     method run() {
         var a := new A;
-        a.setter("Брдыщ")
-        Console.print(a.getter());
+
+        a.setter("Byrdysch")
+
+        Console.print( a.getter() );
     }
 }
 
@@ -15,7 +16,7 @@ class A {
     }
 
     method getter() {
-        @anekdot   
+        @anekdot 
     }
     
 }

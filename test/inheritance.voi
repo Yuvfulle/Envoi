@@ -1,6 +1,6 @@
 #Наследование
 
-class Animal {
+class Animal{
     var name
 
     init(name) {
@@ -25,18 +25,23 @@ class Dog : Animal {
 }
 
 class Cat : Animal {
-    init(name) : super(name) {}
+    init(name) : super(name) {
+
+    }
 
     method speak() {
         Console.print(@name + " purrs")
     }
+
 }
 
 class Main {
     method run() {
         var pets := [
             new Dog("Bobik", "Mops"),
+
             new Cat("Musya"),
+            
             new Animal("Poly-Rak-Poly-Xyi")
         ]
 
@@ -44,5 +49,6 @@ class Main {
 
         Console.print((new Dog("Bobik", "Mops") is Animal).to_string())   # true
         Console.print((new Cat("Musya") is Dog).to_string())             # false
+        Console.print((new Cat("Musya") is Object).to_string())
     }
 }
