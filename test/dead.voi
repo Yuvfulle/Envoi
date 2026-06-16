@@ -1,0 +1,21 @@
+#Тест на умирание
+class Maker {
+    var saved
+
+    method make() {
+        @saved := { return 99 }
+    }
+    method trigger() {
+        @saved.call()
+    }
+}
+
+class Main {
+    method run() {
+        var m := new Maker
+        m.make()
+        m.trigger()
+        Console.print("unreachable")
+        
+    }
+}

@@ -1,0 +1,15 @@
+class Bag {
+    method items() {
+        [10, 20, 30]
+    }
+}
+
+class Main {
+    method run() {
+        Console.print([1, 2, 3][1])
+        Console.print(new Bag().items()[2])
+        Console.print("red,green,blue".split(",")[1])
+        Console.print(("ab" + "cd")[2])
+        Console.print([[1, 2], [3, 4]][1][0])
+    }
+}

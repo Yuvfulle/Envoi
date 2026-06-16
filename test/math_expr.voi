@@ -1,0 +1,152 @@
+#Лол парсер внутри пасера)))))))))
+
+class ExprParser {
+    var source
+    var source_length
+    var pos
+
+    init(source) {
+        @source := source
+        @source_length := source.length()
+        @pos := 0
+    }
+
+    method has_more() {
+        return @pos < @source_length
+    }
+
+    method peek() {
+        return @source[@pos]
+    }
+
+    method take() {
+        var char := peek()
+        @pos := @pos + 1
+        return char
+    }
+
+    method skip_spaces() {
+        ({@has_more() && @source[@pos] == " "}).while_true({
+            @pos := @pos + 1
+        });
+    }
+
+    method is_digit(ch) {
+        if (ch == "0") { return true }
+        if (ch == "1") { return true }
+        if (ch == "2") { return true }
+        if (ch == "3") { return true }
+        if (ch == "4") { return true }
+        if (ch == "5") { return true }
+        if (ch == "6") { return true }
+        if (ch == "7") { return true }
+        if (ch == "8") { return true }
+        if (ch == "9") { return true }
+        return false
+    }
+
+    method digit_value(ch) {
+        if (ch == "0") { return 0 }
+        if (ch == "1") { return 1 }
+        if (ch == "2") { return 2 }
+        if (ch == "3") { return 3 }
+        if (ch == "4") { return 4 }
+        if (ch == "5") { return 5 }
+        if (ch == "6") { return 6 }
+        if (ch == "7") { return 7 }
+        if (ch == "8") { return 8 }
+        return 9
+    }
+
+    method parse_number() {
+        @skip_spaces()
+
+        var value := 0
+
+        while (@has_more() && @is_digit(@source[@pos])) {
+            value := value * 10 + self.digit_value(self.take())
+        }
+
+        return value
+    }
+
+    method parse_factor() {
+        self.skip_spaces()
+
+        if (self.has_more() && self.peek() == "-") {
+            @take()
+            return self.parse_factor().negate()
+        }
+
+        if (@has_more() && self.peek() == "(") {
+            @take()
+            var value := self.parse_expr()
+            self.skip_spaces()
+            @take()
+            return value
+        }
+
+        return self.parse_number()
+    }
+
+    method parse_term() {
+        var value := parse_factor()
+        skip_spaces()
+
+        while (has_more() && (peek() == "*" || peek() == "/")) {
+            var op := take()
+            var right := parse_factor()
+
+            if (op == "*") {
+                value := value * right
+            }
+            if (op == "/") {
+                value := value / right
+            }
+
+            skip_spaces()
+        }
+
+        return value
+    }
+
+    method parse_expr() {
+        var value := self.parse_term()
+        self.skip_spaces()
+
+        while (self.has_more() && (self.peek() == "+" || self.peek() == "-")) {
+            var op := self.take()
+            var right := self.parse_term()
+
+            if (op == "+") {
+                value := value + right
+            }
+            if (op == "-") {
+                value := value - right
+            }
+
+            self.skip_spaces()
+        }
+
+        return value
+    }
+
+    method eval() {
+        return self.parse_expr()
+    }
+}
+
+class Main {
+    method show(expr) {
+        var parser := new ExprParser(expr)
+        Console.print(expr + " = " + parser.eval().to_string())
+    }
+
+    method run() {
+        self.show("2 + 3 * 4")
+        self.show("(2 + 3) * 4")
+        self.show("18 / (3 + 3)")
+        self.show("-7 + 5 * (6 - 2)")
+        self.show("42 - 5 * 6 + 8 / 2")
+    }
+}

@@ -1,0 +1,23 @@
+#Тесты для функций у массивов и строк
+
+class Main {
+    method run() {
+        var nums := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        again
+        var sum := 0
+        nums.each({ x -> sum := sum + x })
+        Console.print("sum: " + sum.to_string())
+
+        var evens_squared := nums.filter( { x -> (x % 2) == 0 }); 
+        evens_squared.each({ x -> x * x });
+        Console.print("even squares:")                
+        evens_squared.each({ x -> Console.print(x) })
+        
+        var pachany := "Oleg , Anuar , Dima , Artur "
+        var names := pachany.split(" , ")
+        Console.print("count: " + names.length().to_string())
+
+        var greeted := names.transform({ n -> "Hello, " + n + "!" })
+        greeted.each({ g -> Console.print(g) })
+    }
+}

@@ -1,0 +1,41 @@
+#Тестик контекстного захвата
+
+class Counter {
+    var n
+
+    init(start) {
+        @n := start
+    }
+    
+    method printik(x){
+        Console.print(x)
+    }
+    
+
+    method class_incr() {
+        return { -> @n := @n + 1 ; printik(@n);@n }
+    }
+}
+
+class Main {
+    var a;
+
+    init(){@a := 5}
+
+    method run() {
+
+
+        var c := new Counter(0);
+        var incr := c.class_incr()
+
+        Console.print(incr.call());Console.print(incr.call());Console.print(incr.call());
+    
+        var block_incr := { start -> var n := start; { -> n := n + 1; n };}
+        var a := block_incr.call(10);
+        var b := block_incr.call(100);
+
+        Console.print(a.call())
+        Console.print(b.call())
+        Console.print(a.call())
+    }
+}

@@ -1,0 +1,13 @@
+class Main {
+    method run() {
+        var x := 10
+
+        var result := if (x > 5) {
+            "big"
+        } else {
+            "small"
+        }
+
+        Console.print(result)
+    }
+}

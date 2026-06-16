@@ -1,0 +1,30 @@
+#Тестик контекстного захвата
+
+class Self {
+    var n
+
+    init(start) {
+        @n := start
+    }
+
+    method printik(x){
+        Console.print(x)
+    }
+
+    method ssylochka(){
+        self
+    }
+
+}
+
+class Main {
+    init(){}
+
+    method run() {
+
+        var c := new Self(0);
+        
+        var x := c.ssylochka();
+        x.printik(19)
+    }
+}

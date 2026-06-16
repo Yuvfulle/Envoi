@@ -1,0 +1,48 @@
+#Наследование
+
+class Animal {
+    var name
+
+    init(name) {
+        @name := name
+    }
+
+    method speak() {
+        Console.print(@name + " makes a sound")
+    }
+}
+
+class Dog : Animal {
+    var species
+
+    init(name, species) : super(name) {
+        @species := species
+    }
+
+    method speak() {
+        Console.print(@name + " (" + @species + ") says woof")
+    }
+}
+
+class Cat : Animal {
+    init(name) : super(name) {}
+
+    method speak() {
+        Console.print(@name + " purrs")
+    }
+}
+
+class Main {
+    method run() {
+        var pets := [
+            new Dog("Bobik", "Mops"),
+            new Cat("Musya"),
+            new Animal("Poly-Rak-Poly-Xyi")
+        ]
+
+        pets.each({ p -> p.speak() })
+
+        Console.print((new Dog("Bobik", "Mops") is Animal).to_string())   # true
+        Console.print((new Cat("Musya") is Dog).to_string())             # false
+    }
+}

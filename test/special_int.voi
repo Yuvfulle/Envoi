@@ -1,0 +1,37 @@
+class SpecialInt{
+    var v
+
+    init(value) {
+        @v := value % 1024
+    }
+
+    method value() { 
+        return @v 
+    }
+
+    method __add__(other) {
+        return new SpecialInt(@v + other.value())
+    }
+
+    method __eq__(other) {
+        return @v == other.value()
+    }
+}
+
+class Main {
+    method run() {
+        var a := new SpecialInt(1000)
+        var b := new SpecialInt(100)
+
+        var c := a + b
+        Console.print(c.value())
+
+        var d := new SpecialInt(2000)
+        Console.print(d.value())
+
+        var e := a + b + b
+        Console.print(e.value())
+
+        Console.print((a + b) == new SpecialInt(76))
+    }
+}

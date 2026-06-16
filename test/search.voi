@@ -1,0 +1,22 @@
+
+class Scan {
+    method detect(readings, limit) {
+        readings.each(
+            { value ->
+                if (value > limit) {
+                    return "Detected value " + value.to_string()
+                }
+            }
+        )
+        return "Not detected"
+    }
+}
+
+class Main {
+    method run() {
+        var scan := new Scan
+
+        Console.print(scan.detect([18, 21, 19, 32, 20], 52))
+        Console.print(scan.detect([12, 14, 18, 16], 18))
+    }
+}

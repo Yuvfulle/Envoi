@@ -1,0 +1,114 @@
+class TreeNode {
+    var key
+    var left
+    var right
+
+    init(key) {
+        @key := key
+        @left := nil
+        @right := nil
+    }
+
+    method insert(key) {
+        if (key < @key) {
+            if (@left == nil) {
+                @left := new TreeNode(key)
+            } else {
+                @left.insert(key)
+            }
+            return nil
+        }
+
+        if (key > @key) {
+            if (@right == nil) {
+                @right := new TreeNode(key)
+            } else {
+                @right.insert(key)
+            }
+            return nil
+        }
+
+        return nil
+    }
+
+    method contains(key) {
+        if (key == @key) {
+            return true
+        }
+
+        if (key < @key) {
+            if (@left == nil) {
+                return false
+            }
+            return @left.contains(key)
+        }
+
+        if (@right == nil) {
+            return false
+        }
+        return @right.contains(key)
+    }
+
+    method inorder() {
+        if (@left != nil) {
+            @left.inorder()
+        }
+
+        Console.print(@key)
+
+        if (@right != nil) {
+            @right.inorder()
+        }
+    }
+}
+
+class BinarySearchTree {
+    var root
+
+    init() {
+        @root := nil
+    }
+
+    method insert(key) {
+        if (@root == nil) {
+            @root := new TreeNode(key)
+        } else {
+            @root.insert(key)
+        }
+    }
+
+    method contains(key) {
+        if (@root == nil) {
+            return false
+        }
+        return @root.contains(key)
+    }
+
+    method inorder() {
+        if (@root != nil) {
+            @root.inorder()
+        }
+    }
+}
+
+class Main {
+    method run() {
+        var tree := new BinarySearchTree()
+
+        tree.insert(5)
+        tree.insert(3)
+        tree.insert(7)
+        tree.insert(2)
+        tree.insert(4)
+        tree.insert(6)
+        tree.insert(8)
+        tree.insert(7)
+
+        Console.print("contains 4: " + tree.contains(4).to_string())
+        Console.print("contains 10: " + tree.contains(10).to_string())
+        Console.print("inorder:")
+        tree.inorder()
+
+        return 0
+    }
+}

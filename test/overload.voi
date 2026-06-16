@@ -1,0 +1,48 @@
+class Num {
+    var value
+
+    init(v) {
+        @value := v
+    }
+
+    method get() {
+        return @value
+    }
+
+    method __add__(other) {
+        if (other is Int) {
+            return new Num(@value + other.to_float())
+        }
+
+        if (other is Float) {
+            return new Num(@value + other)
+        }
+
+        if (other is Num) {
+            return new Num(@value + other.get())
+        }
+
+        System.panic("Num.__add__: unsupported operand type")
+    }
+
+    method to_string() {
+        return @value.to_string()
+    }
+}
+
+class Main {
+    method run() {
+        var n := new Num(10.0)
+
+        var a := n + 5
+        var b := n + 2.5
+        var c := n + new Num(100.0)
+
+        var d := a + 2
+
+        Console.print(a.to_string())
+        Console.print(b.to_string())
+        Console.print(c.to_string())
+        Console.print(d.to_string())
+    }
+}
